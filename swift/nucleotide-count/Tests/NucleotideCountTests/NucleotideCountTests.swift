@@ -13,7 +13,6 @@ class NucleotideCountTests: XCTestCase {
   }
 
   func testCanCountOneNucleotideInSingleCharacterInput() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     let dna = try! DNA(strand: "G")
     let results = dna.counts()
     let expected = ["A": 0, "C": 0, "G": 1, "T": 0]
@@ -21,7 +20,6 @@ class NucleotideCountTests: XCTestCase {
   }
 
   func testStrandWithRepeatedNucleotide() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     let dna = try! DNA(strand: "GGGGGGG")
     let results = dna.counts()
     let expected = ["A": 0, "C": 0, "G": 7, "T": 0]
@@ -29,7 +27,6 @@ class NucleotideCountTests: XCTestCase {
   }
 
   func testStrandWithMultipleNucleotides() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     let dna = try! DNA(
       strand: "AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC")
     let results = dna.counts()
@@ -38,7 +35,6 @@ class NucleotideCountTests: XCTestCase {
   }
 
   func testStrandWithInvalidNucleotides() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     XCTAssertThrowsError(try DNA(strand: "AGXXACT")) { error in
       XCTAssertEqual(error as? NucleotideCountErrors, NucleotideCountErrors.invalidNucleotide)
     }

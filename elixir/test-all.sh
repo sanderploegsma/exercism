@@ -24,7 +24,7 @@ do
     print_block "${exercise}"
 
     cd "${exercise_dir}"
-    mix test || error=true
+    mix test --include pending || error=true
     if [ $error ]; then
         TEST_RESULT=1
         FAILED_EXERCISES+="${exercise}\n"

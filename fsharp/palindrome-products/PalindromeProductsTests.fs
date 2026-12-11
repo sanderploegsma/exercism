@@ -1,5 +1,3 @@
-// This file was auto-generated based on version 1.2.0 of the canonical data.
-
 module PalindromeProductsTests
 
 open FsUnit.Xunit
@@ -8,12 +6,12 @@ open Xunit
 open PalindromeProducts
 
 [<Fact>]
-let ``Finds the smallest palindrome from single digit factors`` () =
+let ``Find the smallest palindrome from single digit factors`` () =
     let expected: int option * (int * int) list = (Some 1, [(1, 1)])
     smallest 1 9 |> should equal expected
 
 [<Fact>]
-let ``Finds the largest palindrome from single digit factors`` () =
+let ``Find the largest palindrome from single digit factors`` () =
     let expected: int option * (int * int) list = (Some 9, [(1, 9); (3, 3)])
     largest 1 9 |> should equal expected
 
@@ -28,7 +26,7 @@ let ``Find the largest palindrome from double digit factors`` () =
     largest 10 99 |> should equal expected
 
 [<Fact>]
-let ``Find smallest palindrome from triple digit factors`` () =
+let ``Find the smallest palindrome from triple digit factors`` () =
     let expected: int option * (int * int) list = (Some 10201, [(101, 101)])
     smallest 100 999 |> should equal expected
 
@@ -38,7 +36,7 @@ let ``Find the largest palindrome from triple digit factors`` () =
     largest 100 999 |> should equal expected
 
 [<Fact>]
-let ``Find smallest palindrome from four digit factors`` () =
+let ``Find the smallest palindrome from four digit factors`` () =
     let expected: int option * (int * int) list = (Some 1002001, [(1001, 1001)])
     smallest 1000 9999 |> should equal expected
 
@@ -64,4 +62,9 @@ let ``Error result for smallest if min is more than max`` () =
 [<Fact>]
 let ``Error result for largest if min is more than max`` () =
     (fun () -> largest 2 1 |> ignore) |> should throw typeof<System.ArgumentException>
+
+[<Fact>]
+let ``Smallest product does not use the smallest factor`` () =
+    let expected: int option * (int * int) list = (Some 10988901, [(3297, 3333)])
+    smallest 3215 4000 |> should equal expected
 

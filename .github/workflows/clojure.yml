@@ -1,0 +1,45 @@
+name: clojure
+
+on:
+  push:
+    paths:
+      - ".github/workflows/clojure.yml"
+      - "clojure/**"
+    branches: [main]
+  pull_request:
+    paths:
+      - ".github/workflows/clojure.yml"
+      - "clojure/**"
+    branches: [main]
+
+defaults:
+  run:
+    working-directory: clojure
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: "21"
+          distribution: temurin
+      - name: Set up Clojure
+        uses: DeLaGuardo/setup-clojure@13.7.0
+        with:
+          cli: latest
+      - name: Run tests for all exercises
+        run: |
+          failed=""
+          for dir in */; do
+            exercise="${dir%/}"
+            echo "::group::${exercise}"
+            (cd "${exercise}" && clojure -X:test) || failed="${failed} ${exercise}"
+            echo "::endgroup::"
+          done
+          if [ -n "${failed}" ]; then
+            echo "The following exercises failed:${failed}"
+            exit 1
+          fi

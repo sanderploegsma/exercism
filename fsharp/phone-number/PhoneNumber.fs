@@ -14,8 +14,8 @@ let clean (input: string): Result<uint64, string> =
 
     let validLength (digits: string) =
         match digits with
-        | s when s.Length < 10 -> Error "incorrect number of digits"
-        | s when s.Length > 11 -> Error "more than 11 digits"
+        | s when s.Length < 10 -> Error "must not be fewer than 10 digits"
+        | s when s.Length > 11 -> Error "must not be greater than 11 digits"
         | s -> Ok s
 
     let validCountryCode (digits: string) =

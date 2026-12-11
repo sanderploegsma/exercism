@@ -5,10 +5,17 @@ type School = Map<int, string list>
 let empty: School = Map.empty
 
 let add (student: string) (grade: int) (school: School): School =
-    let existing =
-        Map.tryFind grade school |> Option.defaultValue []
+    // A student can only be enrolled once, in a single grade: ignore duplicates
+    let alreadyEnrolled =
+        school |> Map.exists (fun _ students -> List.contains student students)
 
-    Map.add grade (student :: existing) school
+    if alreadyEnrolled then
+        school
+    else
+        let existing =
+            Map.tryFind grade school |> Option.defaultValue []
+
+        Map.add grade (student :: existing) school
 
 let roster (school: School): string list =
     let flatten (grade, students) =

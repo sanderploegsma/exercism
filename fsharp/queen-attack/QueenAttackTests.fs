@@ -1,5 +1,3 @@
-// This file was auto-generated based on version 2.3.0 of the canonical data.
-
 module QueenAttackTests
 
 open FsUnit.Xunit
@@ -28,7 +26,7 @@ let ``Queen must have column on board`` () =
     create (4, 8) |> should equal false
 
 [<Fact>]
-let ``Can not attack`` () =
+let ``Cannot attack`` () =
     let whiteQueen = (2, 4)
     let blackQueen = (6, 6)
     canAttack blackQueen whiteQueen |> should equal false
@@ -68,4 +66,10 @@ let ``Can attack on fourth diagonal`` () =
     let whiteQueen = (1, 7)
     let blackQueen = (0, 6)
     canAttack blackQueen whiteQueen |> should equal true
+
+[<Fact>]
+let ``Cannot attack if falling diagonals are only the same when reflected across the longest falling diagonal`` () =
+    let whiteQueen = (4, 1)
+    let blackQueen = (2, 5)
+    canAttack blackQueen whiteQueen |> should equal false
 

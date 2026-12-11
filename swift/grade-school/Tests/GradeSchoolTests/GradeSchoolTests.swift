@@ -12,14 +12,12 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testAddAStudent() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
 
     XCTAssertTrue(school.addStudent("Aimee", grade: 2))
   }
 
   func testStudentIsAddedToTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Aimee", grade: 2)
 
@@ -27,7 +25,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testAddingMultipleStudentsInTheSameGradeInTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
 
     XCTAssertTrue(school.addStudent("Blair", grade: 2))
@@ -36,7 +33,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testMultipleStudentsInTheSameGradeAreAddedToTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Blair", grade: 2)
     school.addStudent("James", grade: 2)
@@ -46,7 +42,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testCannotAddStudentToSameGradeInTheRosterMoreThanOnce() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
 
     XCTAssertTrue(school.addStudent("Blair", grade: 2))
@@ -56,7 +51,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentNotAddedToSameGradeInTheRosterMoreThanOnce() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Blair", grade: 2)
     school.addStudent("James", grade: 2)
@@ -67,7 +61,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testAddingStudentsInMultipleGrades() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
 
     XCTAssertTrue(school.addStudent("Chelsea", grade: 3))
@@ -75,7 +68,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentsInMultipleGradesAreAddedToTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Chelsea", grade: 3)
     school.addStudent("Logan", grade: 7)
@@ -84,7 +76,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testCannotAddSameStudentToMultipleGradesInTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
 
     XCTAssertTrue(school.addStudent("Blair", grade: 2))
@@ -94,7 +85,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentNotAddedToMultipleGradesInTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Blair", grade: 2)
     school.addStudent("James", grade: 2)
@@ -105,7 +95,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentsAreSortedByGradesInTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Jim", grade: 3)
     school.addStudent("Peter", grade: 2)
@@ -115,7 +104,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentsAreSortedByNameInTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Peter", grade: 2)
     school.addStudent("Zoe", grade: 2)
@@ -125,7 +113,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentsAreSortedByGradesAndThenByNameInTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Peter", grade: 2)
     school.addStudent("Anna", grade: 1)
@@ -139,14 +126,12 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testGradeIsEmptyIfNoStudentsInTheRoster() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
 
     XCTAssertEqual(school.studentsInGrade(1), [])
   }
 
   func testGradeIsEmptyIfNoStudentsInThatGrade() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Peter", grade: 2)
     school.addStudent("Zoe", grade: 2)
@@ -157,7 +142,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentNotAddedToSameGradeMoreThanOnce() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Blair", grade: 2)
     school.addStudent("James", grade: 2)
@@ -168,7 +152,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentNotAddedToMultipleGrades() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Blair", grade: 2)
     school.addStudent("James", grade: 2)
@@ -179,7 +162,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentNotAddedToOtherGradeForMultipleGrades() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Blair", grade: 2)
     school.addStudent("James", grade: 2)
@@ -190,7 +172,6 @@ class GradeSchoolTests: XCTestCase {
   }
 
   func testStudentsAreSortedByNameInAGrade() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     var school = GradeSchool()
     school.addStudent("Franklin", grade: 5)
     school.addStudent("Bradley", grade: 5)

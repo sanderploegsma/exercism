@@ -10,12 +10,10 @@ class TwoFerTests: XCTestCase {
   }
 
   func testANameGiven() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     XCTAssertEqual(twoFer(name: "Alice"), "One for Alice, one for me.")
   }
 
   func testAnotherNameGiven() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     XCTAssertEqual(twoFer(name: "Bob"), "One for Bob, one for me.")
   }
 }

@@ -10,22 +10,18 @@ class SieveTests: XCTestCase {
   }
 
   func testFindFirstPrime() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     XCTAssertEqual(sieve(limit: 2), [2])
   }
 
   func testFindPrimesUpTo10() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     XCTAssertEqual(sieve(limit: 10), [2, 3, 5, 7])
   }
 
   func testLimitIsPrime() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     XCTAssertEqual(sieve(limit: 13), [2, 3, 5, 7, 11, 13])
   }
 
   func testFindPrimesUpTo1000() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     XCTAssertEqual(
       sieve(limit: 1000),
       [

@@ -14,7 +14,6 @@ class EtlTests: XCTestCase {
   }
 
   func testSingleScoreWithMultipleLetters() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     let legacy = ["1": ["A", "E", "I", "O", "U"]]
     let expected = ["a": 1, "e": 1, "i": 1, "o": 1, "u": 1]
     let results = ETL.transform(legacy)
@@ -23,7 +22,6 @@ class EtlTests: XCTestCase {
   }
 
   func testMultipleScoresWithMultipleLetters() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     let legacy = ["1": ["A", "E"], "2": ["D", "G"]]
     let expected = ["a": 1, "d": 2, "e": 1, "g": 2]
     let results = ETL.transform(legacy)
@@ -32,7 +30,6 @@ class EtlTests: XCTestCase {
   }
 
   func testMultipleScoresWithDifferingNumbersOfLetters() throws {
-    try XCTSkipIf(true && !runAll)  // change true to false to run this test
     let legacy = [
       "1": ["A", "E", "I", "O", "U", "L", "N", "R", "S", "T"], "10": ["Q", "Z"], "2": ["D", "G"],
       "3": ["B", "C", "M", "P"], "4": ["F", "H", "V", "W", "Y"], "5": ["K"], "8": ["J", "X"],

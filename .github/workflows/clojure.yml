@@ -27,7 +27,7 @@ jobs:
           java-version: "21"
           distribution: temurin
       - name: Set up Clojure
-        uses: DeLaGuardo/setup-clojure@13.7
+        uses: DeLaGuardo/setup-clojure@13.7.0
         with:
           cli: latest
       - name: Run tests for all exercises

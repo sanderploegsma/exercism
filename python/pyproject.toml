@@ -7,7 +7,7 @@ requires-python = ">=3.14"
 dependencies = []
 
 [dependency-groups]
-dev = ["pytest>=7.2.1"]
+dev = ["pytest>=9.2.0"]
 
 # Not a distributable package: uv only manages the environment
 [tool.uv]

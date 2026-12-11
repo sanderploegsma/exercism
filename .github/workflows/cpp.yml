@@ -1,0 +1,36 @@
+name: cpp
+
+on:
+  push:
+    paths:
+      - ".github/workflows/cpp.yml"
+      - "cpp/**"
+    branches: [main]
+  pull_request:
+    paths:
+      - ".github/workflows/cpp.yml"
+      - "cpp/**"
+    branches: [main]
+
+defaults:
+  run:
+    working-directory: cpp
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run tests for all exercises
+        run: |
+          failed=""
+          for dir in */; do
+            exercise="${dir%/}"
+            echo "::group::${exercise}"
+            (cd "${exercise}" && cmake -S . -B "${RUNNER_TEMP}/build/${exercise}" -DEXERCISM_RUN_ALL_TESTS=ON && cmake --build "${RUNNER_TEMP}/build/${exercise}") || failed="${failed} ${exercise}"
+            echo "::endgroup::"
+          done
+          if [ -n "${failed}" ]; then
+            echo "The following exercises failed:${failed}"
+            exit 1
+          fi

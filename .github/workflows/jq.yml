@@ -1,0 +1,38 @@
+name: jq
+
+on:
+  push:
+    paths:
+      - ".github/workflows/jq.yml"
+      - "jq/**"
+    branches: [main]
+  pull_request:
+    paths:
+      - ".github/workflows/jq.yml"
+      - "jq/**"
+    branches: [main]
+
+defaults:
+  run:
+    working-directory: jq
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install bats-core
+        run: sudo apt update && sudo apt -y install bats
+      - name: Run tests for all exercises
+        run: |
+          failed=""
+          for dir in */; do
+            exercise="${dir%/}"
+            echo "::group::${exercise}"
+            (cd "${exercise}" && BATS_RUN_SKIPPED=true bats *.bats) || failed="${failed} ${exercise}"
+            echo "::endgroup::"
+          done
+          if [ -n "${failed}" ]; then
+            echo "The following exercises failed:${failed}"
+            exit 1
+          fi

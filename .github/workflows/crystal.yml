@@ -1,0 +1,38 @@
+name: crystal
+
+on:
+  push:
+    paths:
+      - ".github/workflows/crystal.yml"
+      - "crystal/**"
+    branches: [main]
+  pull_request:
+    paths:
+      - ".github/workflows/crystal.yml"
+      - "crystal/**"
+    branches: [main]
+
+defaults:
+  run:
+    working-directory: crystal
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Crystal
+        uses: crystal-lang/install-crystal@v1
+      - name: Run tests for all exercises
+        run: |
+          failed=""
+          for dir in */; do
+            exercise="${dir%/}"
+            echo "::group::${exercise}"
+            (cd "${exercise}" && crystal spec) || failed="${failed} ${exercise}"
+            echo "::endgroup::"
+          done
+          if [ -n "${failed}" ]; then
+            echo "The following exercises failed:${failed}"
+            exit 1
+          fi

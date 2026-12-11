@@ -1,0 +1,41 @@
+name: nim
+
+on:
+  push:
+    paths:
+      - ".github/workflows/nim.yml"
+      - "nim/**"
+    branches: [main]
+  pull_request:
+    paths:
+      - ".github/workflows/nim.yml"
+      - "nim/**"
+    branches: [main]
+
+defaults:
+  run:
+    working-directory: nim
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Nim
+        uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: stable
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run tests for all exercises
+        run: |
+          failed=""
+          for dir in */; do
+            exercise="${dir%/}"
+            echo "::group::${exercise}"
+            (cd "${exercise}" && nim c -r --hints:off --outdir:"${RUNNER_TEMP}/nim/${exercise}" test_*.nim) || failed="${failed} ${exercise}"
+            echo "::endgroup::"
+          done
+          if [ -n "${failed}" ]; then
+            echo "The following exercises failed:${failed}"
+            exit 1
+          fi
